@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUIDE FC MOBILE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b0d;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101719;
+ padding:22px;
+ border-bottom:2px solid #b6ff00;
+ text-align:center;
+}
+.logo{
+ color:#b6ff00;
+ font-size:30px;
+ font-weight:900;
+}
+main{padding:18px}
+.hero{
+ background:linear-gradient(135deg,#192b16,#101719);
+ padding:30px 20px;
+ border:1px solid #416624;
+ border-radius:18px;
+ margin-bottom:20px;
+}
+h1{font-size:28px;margin:0 0 12px}
+p{color:#b8c2bd;line-height:1.5}
+input{
+ width:100%;
+ padding:15px;
+ background:#151d20;
+ border:1px solid #46534a;
+ border-radius:12px;
+ color:white;
+ font-size:16px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+button{
+ background:#151d20;
+ color:white;
+ border:1px solid #34433a;
+ padding:22px 10px;
+ border-radius:15px;
+ font-size:16px;
+ cursor:pointer;
+}
+button:hover{border-color:#b6ff00}
+section{margin-top:20px}
+#painel{
+ background:#151d20;
+ padding:18px;
+ border-radius:14px;
+}
+footer{
+ text-align:center;
+ color:#87958b;
+ padding:25px;
+}
+</style>
+</head>
+<body>
 
+<header>
+<div class="logo">⚽ GUIDE FC MOBILE</div>
+</header>
+
+<main>
+<div class="hero">
+<h1>Seu guia de FC Mobile</h1>
+<p>Jogadores, elencos, eventos e estratégias.</p>
+</div>
+
+<input id="busca"
+placeholder="Pesquisar no guia..."
+oninput="pesquisar()">
+
+<section>
+<h2>Explorar</h2>
+<div class="grid">
+<button onclick="abrir('Jogadores')">🃏 Jogadores</button>
+<button onclick="abrir('Mercado')">💰 Mercado</button>
+<button onclick="abrir('Elenco')">⚽ Elenco</button>
+<button onclick="abrir('Eventos')">🎁 Eventos</button>
+<button onclick="abrir('Rankings')">🏆 Rankings</button>
+<button onclick="abrir('Comparador')">📊 Comparador</button>
+<button onclick="abrir('Noticias')">📰 Notícias</button>
+<button onclick="abrir('Taticas')">🎯 Táticas</button>
+</div>
+</section>
+
+<section id="painel" hidden></section>
+</main>
+
+<footer>GUIDE FC MOBILE • Portal de fãs</footer>
+
+<script>
+const categorias=[
+"Jogadores","Mercado","Elenco","Eventos",
+"Rankings","Comparador","Noticias","Taticas"
+];
+
+function abrir(nome){
+ const p=document.getElementById("painel");
+ p.hidden=false;
+ p.innerHTML="";
+ const h=document.createElement("h2");
+ h.textContent=nome;
+ p.appendChild(h);
+ const t=document.createElement("p");
+ t.textContent="Esta seção está em desenvolvimento.";
+ p.appendChild(t);
+ p.scrollIntoView({behavior:"smooth"});
+}
+
+function pesquisar(){
+ const q=document.getElementById("busca")
+ .value.toLowerCase().trim();
+ const p=document.getElementById("painel");
+ if(!q){p.hidden=true;return;}
+ p.hidden=false;
+ p.textContent=categorias.filter(
+ c=>c.toLowerCase().includes(q)
+ ).join(" • ")||"Nenhum resultado.";
+}
+</script>
+
+</body>
+</html>
